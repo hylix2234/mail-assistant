@@ -197,7 +197,3 @@ python -m unittest -v
 ```
 
 GitHub Actions installs the skill for both clients, compares their demo reports and tests browser interactions. Live classification and Gmail operations require separate checks with a connected account. Use fictional data for bug reports.
-
-The helper binary is Windows-only; the report itself runs anywhere with Python 3.10+. No admin rights are needed.
-
-Independent implementation inspired by [the original walkthrough](https://youtu.be/6H218-wjqa4). No affiliation with the original product, Google, Anthropic or OpenAI.

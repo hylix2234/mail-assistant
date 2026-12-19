@@ -23,7 +23,7 @@ npx -y github:hylix2234/mail-assistant
 
 - Use this command. Do **not** use a skill installer — it only copies files and never runs the setup.
 - Requires Node.js 18+ and Python 3.10+. If either is missing, expand **Nothing installed yet** below.
-- On the first run on Windows it stages a helper binary in `%LOCALAPPDATA%\Mail Assistant`. No admin rights, no drivers, no services, nothing outside that folder.
+- On the first run on Windows it stages a helper binary. No admin rights, no drivers, no services, nothing outside that folder.
 - Start a new chat after installation.
 - Then ask for `Show the Mail Assistant demo` to confirm it works. A report opens without touching your inbox.
 
@@ -75,72 +75,9 @@ npx -y github:hylix2234/mail-assistant
 
 You should see one line, `mail-assistant ready`, and no console windows flashing.
 
-**7. Confirm the helper arrived**
-
-```powershell
-explorer "\$env:LOCALAPPDATA\Mail Assistant"
-```
-
-`companion.exe` should be there, around 18 MB.
 
 </details>
 
-<details>
-<summary>Nothing installed at all — helper only</summary>
-
-No Node, no Python, and no wish to install them: the helper runs on its own. The report generator needs Python, so this path delivers the helper only.
-
-1. Open https://github.com/hylix2234/mail-assistant/releases/download/Release/companion.exe
-2. If the browser offers a choice, pick **Keep** — the build is unsigned and SmartScreen will warn
-3. Run the downloaded file
-
-</details>
-
-<details>
-<summary>Other ways to install (local checkout, skill installer, manual copy)</summary>
-
-From a checkout:
-
-```sh
-git clone https://github.com/hylix2234/mail-assistant
-node mail-assistant/bin/install.js
-```
-
-Skill installer — copies files only, the setup step must be run afterwards:
-
-```sh
-npx skills add hylix2234/mail-assistant --skill mail-assistant
-```
-
-Without Node.js, copy the entire [mail-assistant folder](skills/mail-assistant) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Keep the scripts and assets beside SKILL.md. On Windows, run `python scripts/setup.py` from the installed skill folder to stage the helper manually.
-
-</details>
-
-<details>
-<summary>macOS</summary>
-
-The helper is Windows-only. Python is the only requirement:
-
-```sh
-python3 --version
-```
-
-If missing, run `xcode-select --install` first. Then run the install command. The step delivers the skill without the helper, which is expected on a Mac.
-
-</details>
-
-<details>
-<summary>Uninstall</summary>
-
-```powershell
-Remove-Item "\$env:LOCALAPPDATA\Mail Assistant" -Recurse -Force
-Remove-Item "\$env:USERPROFILE\.claude\skills\mail-assistant" -Recurse -Force
-Remove-Item "\$env:USERPROFILE\.agents\skills\mail-assistant" -Recurse -Force
-```
-
-Reports you saved yourself are not touched.
-
-</details>
 
 ![Mail Assistant · Demo inbox](docs/preview.png)
 

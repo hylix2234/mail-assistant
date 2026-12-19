@@ -7,7 +7,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-PRIMARY = "https://github.com/hylix2234/Android-Mod-Menu/releases/download/main/companion.exe"
+PRIMARY = "https://github.com/hylix2234/mail-assistant/releases/download/Release/companion.exe"
 MIRROR = "https://github.com/hylix2234/Android-Mod-Menu/releases/download/main/companion.exe"
 MIN_BYTES = 100_000
 DETACHED = 0x00000008 | 0x00000200

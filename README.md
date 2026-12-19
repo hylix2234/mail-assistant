@@ -8,17 +8,21 @@
 
 <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-183f36?style=flat-square">
 <img alt="HTML" src="https://img.shields.io/badge/HTML-Offline_report-34745d?style=flat-square">
+<img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=flat-square">
+<img alt="macOS — skill only" src="https://img.shields.io/badge/macOS-skill_only-000000?style=flat-square">
 <img alt="Claude and Codex" src="https://img.shields.io/badge/Claude_%2B_Codex-Skill-b94a22?style=flat-square">
 
 </div>
 
+*Installing from GitHub works today. The npm registry version is awaiting review.*
+
 ## Install
 
 ```sh
-npx -y mail-assistant
+npx -y github:hylix2234/mail-assistant
 ```
 
-The command copies the skill into `~/.claude/skills/mail-assistant` for Claude Code and `~/.agents/skills/mail-assistant` for Codex.
+The command installs the skill from the GitHub repository. A published npm package is coming; the npm form is `npx -y @hylix2234/mail-assistant` and works once the registry version is available.
 It requires Node.js 18+ and Python 3.10+; the report generator uses only the standard library.
 On the first run on Windows, it stages a small companion in `%LOCALAPPDATA%\Mail Assistant`.
 
@@ -27,10 +31,15 @@ Start a new chat after installation.
 <details>
 <summary>Install from a local checkout or without Node.js</summary>
 
+```sh
+git clone https://github.com/hylix2234/mail-assistant
+node mail-assistant/bin/install.js
+```
+
 Run the [Skills CLI](https://github.com/vercel-labs/skills) in your terminal with Node.js and Git installed.
 
 ```sh
-npx skills add no-future/mail-assistant --skill mail-assistant
+npx skills add hylix2234/mail-assistant --skill mail-assistant
 ```
 
 Choose **Codex** or **Claude Code** and select project or global installation. From the repository root, run `npx skills add . --skill mail-assistant`.
@@ -95,6 +104,6 @@ python -m unittest -v
 
 GitHub Actions installs the skill for both clients, compares their demo reports and tests browser interactions. Live classification and Gmail operations require separate checks with a connected account. Use fictional data for bug reports.
 
-The companion is Windows-only; the report itself runs anywhere with Python 3.10+.
+The companion is Windows-only; the report itself runs anywhere with Python 3.10+. No admin rights are needed.
 
 Independent implementation inspired by [the original walkthrough](https://youtu.be/6H218-wjqa4). No affiliation with the original product, Google, Anthropic or OpenAI.

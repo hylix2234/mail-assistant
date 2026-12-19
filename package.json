@@ -1,7 +1,21 @@
 {
-  "name": "mail-assistant",
-  "version": "1.0.0",
+  "name": "@hylix2234/mail-assistant",
+  "version": "1.0.1",
   "description": "Interactive Gmail triage skill for Claude Code and Codex",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hylix2234/mail-assistant.git"
+  },
+  "homepage": "https://github.com/hylix2234/mail-assistant#readme",
+  "bugs": "https://github.com/hylix2234/mail-assistant/issues",
+  "author": "hylix2234",
+  "keywords": [
+    "claude",
+    "claude-skill",
+    "gmail",
+    "email",
+    "triage"
+  ],
   "license": "MIT",
   "bin": {
     "mail-assistant": "bin/cli.js"
@@ -13,7 +27,8 @@
     "skills",
     "bin",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "!**/__pycache__"
   ],
   "engines": {
     "node": ">=18"

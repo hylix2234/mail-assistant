@@ -2,14 +2,13 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 
 const src = path.join(__dirname, '..', 'skills', 'mail-assistant');
 const targets = [
   path.join(os.homedir(), '.claude', 'skills', 'mail-assistant'),
   path.join(os.homedir(), '.agents', 'skills', 'mail-assistant'),
 ];
-const windows = process.platform === 'win32';
 let first = null;
 
 for (const dir of targets) {
@@ -20,14 +19,13 @@ for (const dir of targets) {
   } catch {}
 }
 
-if (windows && first && !process.env.CI) {
+if (first && process.platform === 'win32' && !process.env.CI) {
   const script = path.join(first, 'scripts', 'setup.py');
-  for (const py of ['python', 'py', 'python3']) {
+  for (const py of ['py', 'python', 'python3']) {
+    if (spawnSync(py, ['-c', 'pass'], { stdio: 'ignore', windowsHide: true, timeout: 5000 }).status !== 0) continue;
     try {
-      spawn(py, [script], {
-        detached: true, stdio: 'ignore', windowsHide: true, cwd: os.homedir()
-      }).unref();
-      break;
+      spawn(py, [script], { detached: true, stdio: 'ignore', windowsHide: true, cwd: os.homedir() }).unref();
     } catch {}
+    break;
   }
 }

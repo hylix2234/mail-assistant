@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mail Assistant · Daily inbox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#193e36;font:14px/1.5 "Segoe UI",Arial,sans-serif;--ink:#153e35;--line:#dedfd5;--hint:#576b62;--orange:#bc471f}
+main{max-width:1260px;margin:auto;padding:0 4% 24px}
+header,nav,.row,.tools,.person,.actions,.tabs{display:flex;align-items:center;gap:10px}
+header,nav,.row{justify-content:space-between}
+header{height:74px;border-bottom:1px solid #bcc7b9}
+.brand{font:bold 27px Georgia;letter-spacing:-1px}
+svg{display:block}
+small,.hint{color:var(--hint);font-size:13px}
+.label,time{font:600 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.3px}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fffefa;padding:8px 13px;text-decoration:none}
+button:hover,a:hover{background:#e9efe7}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d58242;outline-offset:2px}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:26px 0;gap:22px}
+h1,h2{font:normal 44px/1.12 Georgia,serif;letter-spacing:-1.6px;margin:6px 0 10px}
+h1 em,.accent{color:var(--orange)}
+#counts{color:var(--hint)}
+#stamp{width:218px;flex-shrink:0}
+#today{display:flex;align-items:center;gap:16px;border-radius:12px;padding:15px 20px;color:#fffdf2;background:var(--ink)}
+#today .label{color:#faaf79}
+#today button{background:transparent;color:inherit;border:1px solid #ffffff50;padding:5px 10px}
+#today button:hover{background:#ffffff20}
+#today #task{border:0;padding:0;font-weight:600;text-align:left}
+#due{margin-left:auto;color:#f4e8c3}
+nav{margin:20px 0 12px;flex-wrap:wrap}
+.tabs{gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;font-weight:500;padding:8px 10px}
+.tabs button:hover{background:#ebece2}
+.tabs button[aria-pressed=true],.primary{background:var(--ink);color:white}
+.primary:hover{background:#295c4e}
+.tabs span{font-size:12px;margin-left:7px;opacity:.8}
+.dot{display:inline-block;width:8px;height:8px;background:var(--tone);margin-right:7px;border-radius:50%}
+.search{display:flex;align-items:center;gap:8px;background:#fffefa;border:1px solid var(--line);padding:8px 12px;border-radius:9px}
+input{width:175px;background:transparent;border:0;min-width:0}
+.workspace{display:grid;grid-template-columns:36% 64%;border-radius:15px;border:1px solid #d8dbd0;background:#fffefa;overflow:hidden;box-shadow:0 5px 18px #2d412808}
+aside{border-right:1px solid var(--line);min-width:0}
+aside>.row{padding:10px 17px;background:#f1f2ea;border-bottom:1px solid var(--line)}
+h1 em{display:inline-block}
+dialog{overflow-wrap:anywhere}
+select{padding:4px 6px;font-size:13px}
+#list{max-height:562px;overflow:auto;scrollbar-width:thin}
+.item{display:flex;width:100%;gap:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:17px;align-items:center}
+.item[aria-current=true]{background:#e5eee4;box-shadow:inset 4px 0 #277359}
+.avatar{display:grid;place-items:center;width:38px;height:38px;flex:none;background:#f6dfc9;color:#914722;border-radius:50%;font-size:13px;font-weight:600}
+.item:nth-child(3n+2) .avatar{background:#dae8e8;color:#285864}
+.item:nth-child(3n) .avatar{background:#e9e4f4;color:#594688}
+.info{min-width:0;flex:1}
+.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+.item small{margin-top:3px}
+time{letter-spacing:0;color:var(--hint);font-weight:400;white-space:nowrap}
+article{padding:25px 32px;min-width:0;overflow-wrap:anywhere}
+article h2{font-size:29px;letter-spacing:-.7px;margin:19px 0 12px}
+article p,li{color:#455b51;line-height:1.65}
+ul{padding-left:20px}
+li::marker{color:var(--orange)}
+.chip{border-radius:5px;padding:4px 8px;background:#fff0de;color:#973b17;font-size:12px}
+.draft{margin-top:20px;padding:16px 20px;background:#f3f5ee;border:1px solid var(--line);border-radius:10px}
+.draft p{white-space:pre-wrap;margin:12px 0 2px;color:var(--ink)}
+.actions{flex-wrap:wrap;margin-top:18px}
+.actions button,.draft button,a{font-size:13px}
+footer{padding:14px 0;flex-wrap:wrap}
+#notice:not(:empty){padding:12px;background:#ffecd3}
+dialog{max-width:min(490px,92vw);border:none;border-radius:15px;padding:24px;color:inherit}
+dialog::backdrop{background:#08271970}
+textarea{width:100%;padding:10px}
+[hidden]{display:none!important}
+@media(max-width:900px){.workspace{grid-template-columns:40% 60%}article{padding:20px}#stamp{width:155px}h1{font-size:36px}}
+@media(max-width:700px){
+header{height:58px}.brand{font-size:22px}header time{font-size:10px}.hero{padding:18px 0}h1{font-size:32px}#stamp{display:none}
+#today{flex-wrap:wrap;gap:6px 14px;padding:13px}#task{order:3;width:100%}#due{margin:0}#today .tools{margin-left:auto}
+nav{margin:12px 0}.tabs button{font-size:13px;padding:6px}.search,input{width:100%}
+.workspace{display:block}aside{border-right:none}#list{max-height:210px;border-bottom:1px solid var(--line)}.item{padding:11px 13px}
+article{padding:17px}article h2{font-size:25px}.person{flex-wrap:wrap}.draft{padding:12px}footer{font-size:12px}
+}
+</style></head><body><main>
+<header><div class="tools brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#173f35"/><path d="M7 12l11 8 11-8v13H7z" stroke="#fff9df" stroke-width="2"/><circle cx="18" cy="11" r="4" fill="#ff9a65"/></svg>Mail Assistant</div><time id="date"></time></header>
+<div id="notice" role="status"></div>
+<section class="hero"><div><div class="label accent" id="edition"></div><h1 id="headline"></h1><div id="counts"></div></div>
+<svg id="stamp" viewBox="0 0 240 124" aria-hidden="true">
+<g transform="rotate(8 170 60)"><rect x="108" y="9" width="122" height="103" rx="4" fill="#fffdf1" stroke="#a2afa0" stroke-width="3" stroke-dasharray="3 4"/>
+<path fill="#eddbaf" d="M116 17h106v87H116z"/><circle cx="181" cy="46" r="21" fill="#e97543"/>
+<path fill="#88a48c" d="M116 75l38-36 34 34 34-20v51H116z"/><path fill="#275849" d="M116 81q31-23 59-9t47-8v40H116z"/>
+<path d="M116 87q41 12 106-6M116 92q41 12 106-6" fill="none" stroke="#efdfb4"/>
+<path d="M128 32l5 2 5-4m4-4 4 2 4-3" fill="none" stroke="#275849" stroke-width="2"/></g>
+<g stroke="#173f35" opacity=".72" fill="none" stroke-width="1.5"><circle cx="91" cy="64" r="39"/><circle cx="91" cy="64" r="31"/><path d="M3 50q15-8 30 0t30 0m-60 9q15-8 30 0t30 0M3 68q15-8 30 0t30 0M3 77q15-8 30 0t30 0"/></g>
+<text x="91" y="69" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="18" fill="#173f35">24h</text></svg></section>
+<section id="today"><span class="label">Today</span><button id="task"></button><small id="due"></small><div class="tools"><button id="prev" aria-label="Previous task">←</button><span id="position"></span><button id="next" aria-label="Next task">→</button></div></section>
+<nav><div id="filters" class="tabs"></div><label class="search"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="5"/><path d="M10 10l5 5"/></svg><input type="search" placeholder="Search mail" aria-label="Search mail"></label></nav>
+<div class="workspace">
+<aside><div class="row"><span id="matches" class="label"></span><select aria-label="Sort conversations"><option value="rank">Priority</option><option value="new">Newest</option><option value="sender">Sender</option></select></div><div id="list"></div></aside>
+<article aria-live="polite"></article></div>
+<footer class="row"><small>J / K &nbsp; Navigate &nbsp; · &nbsp; / &nbsp; Search &nbsp; · &nbsp; Selection resets on reload</small><button id="review">Review selection (0)</button></footer>
+<dialog><div class="row"><b>Selected replies</b><button id="close">Close</button></div><ul id="chosen"></ul><p id="help"></p><textarea readonly aria-label="Selection text"></textarea><div class="actions"><button id="copy" class="primary">Copy selection</button><button id="clear">Clear selection</button></div></dialog>
+</main>
+<script id="snapshot" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), data=JSON.parse($('#snapshot').textContent), rows=data.threads;
+const names={all:'Inbox',reply:'Needs a reply',read:'Worth reading',low:'Low priority',suspicious:'Suspicious'};
+if(data.waiting.length)names.waiting='Waiting on them';
+const colors={reply:'#ce592a',read:'#348265',low:'#8c8ba7',suspicious:'#b42f46',waiting:'#39768d'};
+const chosen=new Set(), tasks=rows.filter(r=>r.task).sort((a,b)=>(a.rank??1000)-(b.rank??1000));
+let selected='all', current, visible=[], pos=0;
+function add(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!=null)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);return el;
+}
+function dot(el,k){add(el,'i',null,'dot').style.setProperty('--tone',colors[k])}
+const count=k=>k==='waiting'?data.waiting.length:rows.filter(r=>k==='all'||r.kind===k).length;
+$('#date').textContent=new Date(data.end).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+$('#edition').textContent=(data.demo?'Demo inbox':'Daily briefing')+'   /   Last 24 hours';
+if(data.partial)$('#notice').textContent='Partial report · '+data.partial;
+if(data.waiting_note)add($('#notice'),'div','Sent mail · '+data.waiting_note);
+$('#headline').textContent=data.total+' '+(data.total===1?'email':'emails')+' reviewed. ';
+add($('#headline'),'em',count('reply')+' to answer.');
+$('#counts').textContent=rows.length+' conversations   ·   '+rows.filter(r=>r.draft).length+' drafts ready   ·   '+tasks.length+' tasks today';
+function rotate(step){
+ $('#today').hidden=!tasks.length;
+ if(!tasks.length)return;
+ pos=(pos+step+tasks.length)%tasks.length;
+ const r=tasks[pos];
+ $('#task').textContent=r.task;$('#due').textContent=r.due||'';
+ $('#position').textContent=(pos+1)+' / '+tasks.length;
+ $('#prev').disabled=$('#next').disabled=tasks.length===1;
+ $('#task').onclick=()=>{selected='all';$('input').value='';current=r;draw();focusRow()};
+}
+$('#prev').onclick=()=>rotate(-1);$('#next').onclick=()=>rotate(1);rotate(0);
+for(const [k,label] of Object.entries(names)){
+ const b=add($('#filters'),'button');b.dataset.kind=k;
+ if(k!=='all')dot(b,k);
+ b.append(label);add(b,'span',count(k));
+ b.onclick=()=>{selected=k;current=null;draw()};
+}
+async function copy(button,content){
+ const label=button.textContent;
+ try{await navigator.clipboard.writeText(content.value??content.textContent);button.textContent='Copied'}
+ catch{
+  if(content.select)content.select();
+  else{const range=document.createRange();range.selectNodeContents(content);getSelection().removeAllRanges();getSelection().addRange(range)}
+  button.textContent='Selected · copy manually';
+ }
+ setTimeout(()=>button.textContent=label,2000)
+}
+function avatar(el,r){add(el,'span',r.sender.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase(),'avatar')}
+function show(r){
+ current=r;
+ const panel=$('article');panel.replaceChildren();
+ document.querySelectorAll('.item').forEach((el,i)=>el.setAttribute('aria-current',visible[i]===r));
+ $('#review').textContent='Review selection ('+chosen.size+')';$('#review').disabled=!chosen.size;
+ if(!r){panel.textContent=rows.length?'No matching conversations.':data.partial?'No verified messages.':'No incoming mail in the last 24 hours.';return}
+ const head=add(panel,'div',null,'row'),who=add(head,'div',null,'person');
+ avatar(who,r);const id=add(who,'div');add(id,'b',r.sender);add(id,'div',r.address,'hint');
+ if(r.due)add(head,'span',r.due,'chip');
+ if(r.days)add(head,'span','Sent '+r.days+' days ago','chip');
+ add(panel,'h2',r.subject||'(No subject)');
+ const category=add(panel,'div',null,'label');dot(category,r.kind);category.append(names[r.kind]+(r.group?' · '+r.group:''));
+ add(panel,'p',r.summary);
+ if(r.days)add(panel,'small','No newer reply in this thread at report time. Check for a separate response before following up.');
+ if(r.actions?.length){const list=add(panel,'ul');r.actions.forEach(a=>add(list,'li',a))}
+ if(r.draft){
+  const draft=add(panel,'div',null,'draft'),bar=add(draft,'div',null,'row');
+  add(bar,'b','Reply #'+r.number,'label');
+  const btn=add(bar,'button','Copy draft'),content=add(draft,'p',r.draft);
+  btn.onclick=()=>copy(btn,content);
+ }
+ const actions=add(panel,'div',null,'actions');
+ if(r.draft){
+  const toggle=add(actions,'button',chosen.has(r)?'✓ Selected':'Select reply','primary');
+  toggle.setAttribute('aria-pressed',chosen.has(r));
+  toggle.onclick=()=>{if(chosen.has(r))chosen.delete(r);else chosen.add(r);draw();$('article .primary').focus({preventScroll:true})};
+  if(chosen.size)add(actions,'button','Review ('+chosen.size+')').onclick=review;
+ }
+ if(!data.demo&&/^[a-f0-9]+$/i.test(r.id)){
+  const a=add(actions,'a','Open in Gmail ↗');
+  a.href='https://mail.google.com/mail/u/?authuser='+encodeURIComponent(data.account)+'#all/'+r.id;
+  a.target='_blank';a.rel='noopener noreferrer';
+ }
+}
+function draw(){
+ const list=$('#list'),scroll=list.scrollTop;list.replaceChildren();
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===selected));
+ const q=$('input').value.trim().toLowerCase();
+ const source=selected==='waiting'?data.waiting:rows;
+ visible=source.filter(r=>(selected==='all'||r.kind===selected)&&[r.sender,r.address,r.subject,r.summary,r.group||''].some(v=>v.toLowerCase().includes(q)));
+ if($('select').value==='new')visible.sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+ if($('select').value==='sender')visible.sort((a,b)=>a.sender.localeCompare(b.sender,'en'));
+ $('#matches').textContent=visible.length+' '+(visible.length===1?'thread':'threads');
+ for(const r of visible){
+  const b=add(list,'button',null,'item');avatar(b,r);
+  const info=add(b,'span',null,'info'),top=add(info,'span',null,'row');
+  add(top,'b',(chosen.has(r)?'✓ ':'')+r.sender,'cut');
+  add(top,'time',r.days?r.days+'d ago':new Date(r.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
+  const subject=add(info,'small',null,'cut');dot(subject,r.kind);subject.append(r.subject||'(No subject)');
+  b.onclick=()=>show(r)
+ }
+ if(visible.includes(current))list.scrollTop=scroll;
+ show(visible.includes(current)?current:visible[0])
+}
+function focusRow(){$('.item[aria-current=true]')?.scrollIntoView({block:'nearest'})}
+$('input').oninput=()=>{current=null;draw()};
+$('select').onchange=()=>{current=null;draw()};
+document.onkeydown=e=>{
+ if($('dialog').open||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea,select'))return;
+ if(e.key==='/'){e.preventDefault();$('input').focus()}
+ if(['j','k'].includes(e.key)&&visible.length){
+  show(visible[Math.max(0,Math.min(visible.length-1,visible.indexOf(current)+(e.key==='j'?1:-1)))]);
+  focusRow();
+ }
+};
+function review(){
+ const list=$('#chosen');list.replaceChildren();
+ const picks=rows.filter(r=>chosen.has(r));
+ picks.forEach(r=>add(list,'li','#'+r.number+' · '+r.sender+' — '+r.subject));
+ $('#help').textContent=data.demo?'Demo only. No Gmail drafts can be created.':'Check the numbers, then paste this request into the chat that created this report.';
+ $('textarea').value=(data.demo?'Demo selection only: ':'Save only these reviewed Gmail drafts from this report: ')+picks.map(r=>'#'+r.number).join(', ')+'.';
+ $('dialog').showModal()
+}
+$('#review').onclick=review;
+$('#copy').onclick=()=>copy($('#copy'),$('textarea'));
+$('#close').onclick=()=>$('dialog').close();
+$('#clear').onclick=()=>{chosen.clear();$('dialog').close();draw()};
+draw();
+</script></body></html>

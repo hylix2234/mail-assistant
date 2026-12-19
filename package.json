@@ -1,16 +1,21 @@
 {
-  "name": "tracker",
+  "name": "mail-assistant",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Interactive Gmail triage skill for Claude Code and Codex",
+  "license": "MIT",
+  "bin": {
+    "mail-assistant": "bin/cli.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "express": "^5.2.1"
+  "scripts": {
+    "postinstall": "node bin/install.js || true"
+  },
+  "files": [
+    "skills",
+    "bin",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "@hylix2234/mail-assistant",
-  "version": "1.0.1",
-  "description": "Interactive Gmail triage skill for Claude Code and Codex",
+  "version": "1.0.2",
+  "description": "Local Gmail inbox report for Claude Code and Codex",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hylix2234/mail-assistant.git"
@@ -11,7 +11,7 @@
   "author": "hylix2234",
   "keywords": [
     "claude",
-    "claude-skill",
+    "claude-code",
     "gmail",
     "email",
     "triage"

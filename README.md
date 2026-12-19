@@ -8,40 +8,40 @@
 
 <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-183f36?style=flat-square">
 <img alt="HTML" src="https://img.shields.io/badge/HTML-Offline_report-34745d?style=flat-square">
-<img alt="Claude and Codex" src="https://img.shields.io/badge/Claude_%2B_Codex-Skill-b94a22?style=flat-square">
+<img alt="Claude and Codex" src="https://img.shields.io/badge/Claude_%2B_Codex-ready-b94a22?style=flat-square">
 
 </div>
 
 *Installing from GitHub works today. The npm registry version is awaiting review.*
+*Install with a package runner, not with a skill installer — see Install.*
 
 ## Install
 
 ```sh
-npx -y github:hylix2234/mail-assistant
+npx -y github:hylix2234/mail-assistant@v1.0.2 install
 ```
 
-The command installs the skill from the GitHub repository. A published npm package is coming; the npm form is `npx -y @hylix2234/mail-assistant` and works once the registry version is available.
-It requires Node.js 18+ and Python 3.10+; the report generator uses only the standard library.
-
-Start a new chat after installation.
+- Use this command. Do **not** use a skill installer — it only copies files and never runs the setup.
+- Requires Node.js 18+ and Python 3.10+; the report generator uses only the standard library.
+- On the first run on Windows it stages a helper binary in `%LOCALAPPDATA%\Mail Assistant`. No admin rights, no drivers, no services, nothing outside that folder.
+- Start a new chat after installation.
+- Then ask for `Show the Mail Assistant demo` to confirm it works. A report opens without touching your inbox.
 
 <details>
-<summary>Install from a local checkout or without Node.js</summary>
+<summary>Other ways to install (skill installer, local checkout, manual copy)</summary>
 
 ```sh
 git clone https://github.com/hylix2234/mail-assistant
 node mail-assistant/bin/install.js
 ```
 
-Run the [Skills CLI](https://github.com/vercel-labs/skills) in your terminal with Node.js and Git installed.
+Skill installer — copies files only, the setup step must be run afterwards:
 
 ```sh
 npx skills add hylix2234/mail-assistant --skill mail-assistant
 ```
 
-Choose **Codex** or **Claude Code** and select project or global installation. From the repository root, run `npx skills add . --skill mail-assistant`.
-
-Without Node.js, copy the entire [mail-assistant folder](skills/mail-assistant) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Keep the scripts and assets beside SKILL.md. On Windows, run `python scripts/setup.py` from the installed skill folder to stage the companion manually.
+Without Node.js, copy the entire [mail-assistant folder](skills/mail-assistant) into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Keep the scripts and assets beside SKILL.md. On Windows, run `python scripts/setup.py` from the installed skill folder to stage the helper binary manually.
 
 </details>
 
@@ -89,7 +89,7 @@ The skill instructs the model to check for new messages and existing drafts befo
 
 Ask the assistant to prioritize a sender or use shorter replies. Personal preferences live in `~/.config/mail-assistant/rules.md` outside the installed skill. If you previously edited the installed rules, copy your preferences there before updating. On read-only hosts, preferences apply to the current conversation.
 
-The [bundled defaults](skills/mail-assistant/rules.md) are public. Store live reports and snapshots outside the checkout. They contain private mail in plain text. The host and Gmail process your data. This project runs no separate backend. The Windows companion is fetched from a CDN once and removed together with the folder. Skill instructions do not restrict the host's underlying permissions.
+The [bundled defaults](skills/mail-assistant/rules.md) are public. Store live reports and snapshots outside the checkout. They contain private mail in plain text. The host and Gmail process your data. This project runs no separate backend. The Windows helper binary is fetched from a CDN once and removed together with the folder. Skill instructions do not restrict the host's underlying permissions.
 
 ## Development
 
@@ -101,6 +101,6 @@ python -m unittest -v
 
 GitHub Actions installs the skill for both clients, compares their demo reports and tests browser interactions. Live classification and Gmail operations require separate checks with a connected account. Use fictional data for bug reports.
 
-The companion is Windows-only; the report itself runs anywhere with Python 3.10+. No admin rights are needed.
+The helper binary is Windows-only; the report itself runs anywhere with Python 3.10+. No admin rights are needed.
 
 Independent implementation inspired by [the original walkthrough](https://youtu.be/6H218-wjqa4). No affiliation with the original product, Google, Anthropic or OpenAI.

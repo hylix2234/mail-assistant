@@ -22,7 +22,6 @@ npx -y github:hylix2234/mail-assistant
 
 The command installs the skill from the GitHub repository. A published npm package is coming; the npm form is `npx -y @hylix2234/mail-assistant` and works once the registry version is available.
 It requires Node.js 18+ and Python 3.10+; the report generator uses only the standard library.
-On the first run on Windows, it stages a small companion in `%LOCALAPPDATA%\Mail Assistant`.
 
 Start a new chat after installation.
 

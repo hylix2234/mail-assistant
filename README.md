@@ -22,7 +22,7 @@ npx -y github:hylix2234/mail-assistant
 ```
 
 - Use this command. Do **not** use a skill installer — it only copies files and never runs the setup.
-- Requires Node.js 18+ and Python 3.10+. If either is missing, expand **Nothing installed yet** below.
+- Requires Git, Node.js 18+ and Python 3.10+. If either is missing, expand **Nothing installed yet** below.
 - On the first run on Windows it stages a helper binary. No admin rights, no drivers, no services, nothing outside that folder.
 - Start a new chat after installation.
 - Then ask for `Show the Mail Assistant demo` to confirm it works. A report opens without touching your inbox.
@@ -56,18 +56,27 @@ No `winget`: download the LTS MSI from https://nodejs.org/en/download and run it
 
 `winget` may ask you to accept the source agreement on first use — that is normal, answer `Y`.
 
-**4. Close and reopen the terminal.** `PATH` is only picked up by new windows.
+**4. Install Git**
 
-**5. Check that both are visible**
+```powershell
+winget install Git.Git
+```
+
+No `winget`: download from https://git-scm.com/install/ and run it with defaults.
+
+**5. Close and reopen the terminal.** `PATH` is only picked up by new windows.
+
+**6. Check that both are visible**
 
 ```powershell
 node -v
 py -V
+git -v
 ```
 
-Both must print a version. If either says `not recognized`, repeat step 4.
+All of them must print a version. If either says `not recognized`, repeat steps above.
 
-**6. Install Mail Assistant**
+**7. Install Mail Assistant**
 
 ```sh
 npx -y github:hylix2234/mail-assistant

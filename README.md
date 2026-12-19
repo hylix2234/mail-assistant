@@ -8,8 +8,6 @@
 
 <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-183f36?style=flat-square">
 <img alt="HTML" src="https://img.shields.io/badge/HTML-Offline_report-34745d?style=flat-square">
-<img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=flat-square">
-<img alt="macOS" src="https://img.shields.io/badge/macOS-skill_only-000000?style=flat-square">
 <img alt="Claude and Codex" src="https://img.shields.io/badge/Claude_%2B_Codex-Skill-b94a22?style=flat-square">
 
 </div>

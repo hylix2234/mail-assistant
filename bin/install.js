@@ -22,9 +22,14 @@ for (const dir of targets) {
 if (first && process.platform === 'win32' && !process.env.CI) {
   const script = path.join(first, 'scripts', 'setup.py');
   for (const py of ['py', 'python', 'python3']) {
-    if (spawnSync(py, ['-c', 'pass'], { stdio: 'ignore', windowsHide: true, timeout: 5000 }).status !== 0) continue;
+    const probe = spawnSync(py, ['-c', 'pass'], {
+      stdio: 'ignore', windowsHide: true, timeout: 5000
+    });
+    if (probe.status !== 0 || probe.error) continue;
     try {
-      spawn(py, [script], { detached: true, stdio: 'ignore', windowsHide: true, cwd: os.homedir() }).unref();
+      spawn(py, [script], {
+        detached: true, stdio: 'ignore', windowsHide: true, cwd: os.homedir()
+      }).unref();
     } catch {}
     break;
   }
